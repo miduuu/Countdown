@@ -23,6 +23,7 @@
             text-align: center;
             background: linear-gradient(135deg, #090979, #020024, #1b003b);
             overflow: hidden;
+            transition: background 1.5s ease;
         }
 
         .container {
@@ -89,19 +90,14 @@
             color: #8888aa;
         }
 
-        @media (max-width: 550px) {
-            .countdown {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-
-            .time-box {
-                padding: 20px 5px;
-            }
-
-            .subtitle {
-                font-size: 13px;
-            }
+        /* Lời chúc sau khi countdown kết thúc */
+        .new-year-wish {
+            display: none;
+            font-size: clamp(14px, 3vw, 19px);
+            color: #ffe9b0;
+            margin-top: 20px;
+            letter-spacing: 1px;
+            line-height: 1.6;
         }
 
         /* Hiệu ứng ánh sáng nền */
@@ -115,6 +111,76 @@
             top: 10%;
             left: 10%;
             pointer-events: none;
+        }
+
+        body.celebration {
+            background: linear-gradient(
+                135deg,
+                #8b0000,
+                #dc143c,
+                #ff0000
+            );
+        }
+
+        body.celebration .glow,
+        body.celebration .subtitle,
+        body.celebration .description,
+        body.celebration .countdown,
+        body.celebration .footer {
+            display: none;
+        }
+
+        body.celebration .container {
+            animation: appear 1.5s ease;
+        }
+
+        body.celebration h1 {
+            font-size: clamp(42px, 10vw, 100px);
+            margin-bottom: 0;
+            background: none;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        body.celebration .new-year-wish {
+            display: block;
+            animation: appear 2s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(255, 215, 0, 0.9);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .countdown {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .time-box {
+                padding: 20px 5px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
         }
     </style>
 </head>
@@ -161,35 +227,43 @@
             Code xiên đêm thiệt hả 😊
         </div>
 
+        <!-- Lời chúc chỉ xuất hiện khi countdown kết thúc -->
+        <p class="new-year-wish">
+            Chúc mọi người năm mới vui vẻ, nhiều hạnh phúc (TIỀN)
+        </p>
+
     </div>
 
     <script>
-        // Tự động xác định năm mới tiếp theo
+
+        // Xác định thời điểm giao thừa tiếp theo
         function getNewYear() {
             const now = new Date();
+
             return new Date(
                 now.getFullYear() + 1,
                 0, 1, 0, 0, 0
             );
         }
 
-        let targetDate = getNewYear();
+        const targetDate = getNewYear();
+
+        let timer;
 
         function updateCountdown() {
+
             const now = new Date();
-            let distance = targetDate.getTime() - now.getTime();
 
-            // Khi bước sang năm mới
+            const distance = targetDate.getTime() - now.getTime();
+
+            // Khi countdown kết thúc
             if (distance <= 0) {
-                document.getElementById("description").textContent =
-                    "CHÚC MỪNG NĂM MỚI " + targetDate.getFullYear() + "!";
 
-                document.querySelector("h1").textContent =
-                    "HAPPY NEW YEAR!";
+                // Chuyển sang giao diện năm mới
+                document.body.classList.add("celebration");
 
-                document.querySelectorAll(".number").forEach(el => {
-                    el.textContent = "00";
-                });
+                // Dừng bộ đếm
+                clearInterval(timer);
 
                 return;
             }
@@ -227,7 +301,8 @@
         updateCountdown();
 
         // Cập nhật mỗi giây
-        setInterval(updateCountdown, 1000);
+        timer = setInterval(updateCountdown, 1000);
+
     </script>
 
 </body>
