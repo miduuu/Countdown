@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year Countdown 2027</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            background: linear-gradient(135deg, #090979, #020024, #1b003b);
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            padding: 30px 15px;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            letter-spacing: 5px;
+            color: #c5c5ff;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 8vw, 75px);
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #fff, #ffd700, #ff8c00);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .description {
+            color: #c5c5d8;
+            font-size: 16px;
+            margin-bottom: 45px;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .time-box {
+            padding: 25px 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .number {
+            font-size: clamp(30px, 6vw, 55px);
+            font-weight: bold;
+            color: #ffd700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .label {
+            font-size: 14px;
+            margin-top: 10px;
+            color: #c5c5d8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 13px;
+            color: #8888aa;
+        }
+
+        @media (max-width: 550px) {
+            .countdown {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .time-box {
+                padding: 20px 5px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+        }
+
+        /* Hiệu ứng ánh sáng nền */
+        .glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(100, 50, 255, 0.15);
+            filter: blur(100px);
+            top: 10%;
+            left: 10%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glow"></div>
+
+    <div class="container">
+
+        <div class="subtitle">GOODBYE OLD YEAR</div>
+
+        <h1>HAPPY NEW YEAR</h1>
+
+        <p class="description" id="description">
+            Cùng đếm ngược đến khoảnh khắc năm mới 2027!
+        </p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <div class="number" id="days">00</div>
+                <div class="label">Ngày</div>
+            </div>
+
+            <div class="time-box">
+                <div class="number" id="hours">00</div>
+                <div class="label">Giờ</div>
+            </div>
+
+            <div class="time-box">
+                <div class="number" id="minutes">00</div>
+                <div class="label">Phút</div>
+            </div>
+
+            <div class="time-box">
+                <div class="number" id="seconds">00</div>
+                <div class="label">Giây</div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            MADE WITH ❤️ | SEE YOU IN 2027
+        </div>
+
+    </div>
+
+    <script>
+        // Tự động xác định năm mới tiếp theo
+        function getNewYear() {
+            const now = new Date();
+            return new Date(
+                now.getFullYear() + 1,
+                0, 1, 0, 0, 0
+            );
+        }
+
+        let targetDate = getNewYear();
+
+        function updateCountdown() {
+            const now = new Date();
+            let distance = targetDate.getTime() - now.getTime();
+
+            // Khi bước sang năm mới
+            if (distance <= 0) {
+                document.getElementById("description").textContent =
+                    "CHÚC MỪNG NĂM MỚI " + targetDate.getFullYear() + "!";
+
+                document.querySelector("h1").textContent =
+                    "HAPPY NEW YEAR!";
+
+                document.querySelectorAll(".number").forEach(el => {
+                    el.textContent = "00";
+                });
+
+                return;
+            }
+
+            const days = Math.floor(
+                distance / (1000 * 60 * 60 * 24)
+            );
+
+            const hours = Math.floor(
+                (distance / (1000 * 60 * 60)) % 24
+            );
+
+            const minutes = Math.floor(
+                (distance / (1000 * 60)) % 60
+            );
+
+            const seconds = Math.floor(
+                (distance / 1000) % 60
+            );
+
+            document.getElementById("days").textContent =
+                String(days).padStart(2, "0");
+
+            document.getElementById("hours").textContent =
+                String(hours).padStart(2, "0");
+
+            document.getElementById("minutes").textContent =
+                String(minutes).padStart(2, "0");
+
+            document.getElementById("seconds").textContent =
+                String(seconds).padStart(2, "0");
+        }
+
+        // Cập nhật ngay khi mở website
+        updateCountdown();
+
+        // Cập nhật mỗi giây
+        setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
